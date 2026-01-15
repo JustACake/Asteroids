@@ -9,10 +9,18 @@ def main():
 #    print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
     dt = 0
     clock = pygame.time.Clock()
 
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+
+
+
 
     while True:
         # logging to game_state.jsonl
@@ -25,7 +33,9 @@ def main():
         
         #draws on the screen    
         screen.fill("black")
-        player.draw(screen)
+        for sprite in drawable:
+            sprite.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
 
         #creates delta time for FPS and Ressource calculations
