@@ -47,6 +47,14 @@ def main():
 
         #check collision
         for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collision_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
+
+        #check collision
+        for asteroid in asteroids:
             if asteroid.collision_with(player):
                 log_event("player_hit")
                 print("Game over!")
